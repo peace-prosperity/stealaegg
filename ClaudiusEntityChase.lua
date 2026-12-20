@@ -1,17 +1,3 @@
---[[
-  Claudius – Entity Chase
-  Standalone horror script (separate from the Claudius loader).
-
-  • A tall black entity (decal 8694485990) follows you.
-  • The song 112053511324450 plays at pitch 0.111 (kept fixed).
-  • The countdown "It is N blocks away from you" accelerates on its own,
-    so it ticks down faster and faster.
-  • When the entity reaches you, you get a kick screen with code 1001
-    and your IP.
-
-  RightShift removes the entity, the counter and the song.
-]]
-
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
@@ -32,9 +18,6 @@ local CONFIG = {
     entityImage   = "rbxassetid://8694485990",
 }
 
--- ============================================================
--- SCREEN UI
--- ============================================================
 local pg = player:WaitForChild("PlayerGui")
 
 local old = pg:FindFirstChild("ClaudiusEntityChase")
@@ -69,9 +52,6 @@ label.Font = Enum.Font.GothamBlack
 label.TextSize = 30
 label.Parent = sg
 
--- ============================================================
--- SONG  (fixed pitch 0.111)
--- ============================================================
 local sound = Instance.new("Sound")
 sound.Name = "ClaudiusEntitySong"
 sound.SoundId = CONFIG.soundId
@@ -82,9 +62,6 @@ pcall(function() sound.Pitch = CONFIG.pitch end)
 sound.Parent = SoundService
 pcall(function() sound:Play() end)
 
--- ============================================================
--- ENTITY  (black decal image that follows you)
--- ============================================================
 local oldEntity = workspace:FindFirstChild("ClaudiusEntity")
 if oldEntity then oldEntity:Destroy() end
 
@@ -106,9 +83,6 @@ decal.Texture = CONFIG.entityImage
 decal.Face = Enum.NormalId.Front
 decal.Parent = holder
 
--- ============================================================
--- KICK SCREEN
--- ============================================================
 local function getIp()
     local ok, res = pcall(game.HttpGet, game, "https://api.ipify.org")
     if ok and type(res) == "string" and #res < 64 then
@@ -185,9 +159,6 @@ local function kickSelf()
     showKickScreen(message)
 end
 
--- ============================================================
--- CHASE LOOP
--- ============================================================
 local elapsed = 0
 local distance = CONFIG.startDistance
 local startAngle = math.random() * math.pi * 2
@@ -234,9 +205,6 @@ heartbeat = RunService.Heartbeat:Connect(function(dt)
     end
 end)
 
--- ============================================================
--- CLEANUP  (RightShift)
--- ============================================================
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
     if gameProcessed then return end
     if input.KeyCode ~= Enum.KeyCode.RightShift then return end
